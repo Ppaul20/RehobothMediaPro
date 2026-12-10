@@ -364,3 +364,9 @@ FodyWeavers.xsd
 *.zip
 *.rar
 YTDown.com_*
+*.db
+*.db-wal
+*.db-shm
+*.mp4
+bin/
+obj/

@@ -1,0 +1,78 @@
+<Window x:Class="RehobothMediaPro.PresentationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="Live Display - Presentation"
+        Height="720" Width="1280"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="Black"
+        WindowStartupLocation="Manual"
+        ShowInTaskbar="True"
+        PreviewMouseMove="Window_PreviewMouseMove"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        KeyDown="Window_KeyDown">
+    <Grid Background="Black" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        <!-- WebView2 Chromium Rendering Host (Fills Entire Window Seamlessly Without Margins) -->
+        <wv2:WebView2 x:Name="webView"
+                      x:FieldModifier="public"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" />
+
+        <!-- Visual Top Control Bar UI (Overlaid, Collapsed by default) -->
+        <Border x:Name="TopControlBar"
+                Background="#0F172A"
+                Height="45"
+                VerticalAlignment="Top"
+                Panel.ZIndex="999"
+                Visibility="Collapsed"
+                MouseLeftButtonDown="TopControlBar_MouseLeftButtonDown">
+            <Grid VerticalAlignment="Center" Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" Fill="#3B82F6" Margin="0,0,8,0" />
+                    <TextBlock x:Name="TxtTopBarTitle"
+                               Text="Live Display - Presentation (Screen 2)"
+                               Foreground="#FFFFFF"
+                               FontWeight="SemiBold"
+                               FontSize="12"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text=" • Drag to Move • Double-Click to Maximize/Restore"
+                               Foreground="#94A3B8"
+                               FontSize="11"
+                               Margin="8,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="🗖"
+                            Click="BtnMaximize_Click"
+                            Width="28" Height="24"
+                            Margin="2,0"
+                            Background="#1E293B"
+                            Foreground="#CBD5E1"
+                            BorderThickness="0"
+                            FontSize="12"
+                            Cursor="Hand" />
+                    <Button Content="✕"
+                            Click="BtnClose_Click"
+                            Width="28" Height="24"
+                            Margin="2,0"
+                            Background="#EF4444"
+                            Foreground="#FFFFFF"
+                            BorderThickness="0"
+                            FontSize="12"
+                            Cursor="Hand" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

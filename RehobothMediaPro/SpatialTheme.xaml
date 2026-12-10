@@ -1,0 +1,713 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================================================================= -->
+    <!-- SPATIAL UI / APPLE VISIONOS DESIGN SYSTEM TOKENS                  -->
+    <!-- ABSOLUTE HIGH-PERFORMANCE: Zero BlurEffect, Zero DropShadowEffect.-->
+    <!-- Native Windows 11 Desktop Acrylic with restrained translucent glass.-->
+    <!-- ================================================================= -->
+
+    <!-- Core Spatial Accent Colors & Brushes (Globally Available) -->
+    <Color x:Key="SpatialAccentBlueColor">#0284C7</Color>
+    <SolidColorBrush x:Key="SpatialAccentBlue" Color="#0284C7"/>
+    <SolidColorBrush x:Key="SpatialAccentBlueGlow" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="SpatialAccentBlueHover" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="SpatialGlassPanel" Color="#220F172A"/>
+
+    <!-- Windows 11 / visionOS Modern Typography -->
+    <FontFamily x:Key="SpatialDefaultFontFamily">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI, sans-serif</FontFamily>
+
+    <!-- Base Surface & Floating Translucent Card Brushes -->
+    <SolidColorBrush x:Key="SpatialBgDarkDeep" Color="#0B0F19"/>
+
+    <!-- Translucent Dark Gradients for Glass Slabs & Cards (Translucent to show desktop wallpaper) -->
+    <LinearGradientBrush x:Key="SpatialGlassCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#281E293B" Offset="0.0"/>
+        <GradientStop Color="#1E0F172A" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SpatialGlassPanelSemi" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#221E293B" Offset="0.0"/>
+        <GradientStop Color="#140F172A" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SpatialGlassCardHover" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3528384E" Offset="0.0"/>
+        <GradientStop Color="#22182438" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SpatialGlassCardActive" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#30243248" Offset="0.0"/>
+        <GradientStop Color="#1C142232" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Sleek Glass Input & Pill Surfaces -->
+    <SolidColorBrush x:Key="SpatialGlassInputBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassPillBrush" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassPillHover" Color="#2EFFFFFF"/>
+
+    <!-- Glass Bevel / Specular Rim Lighting (visionOS 1px lighting effect) -->
+    <!-- Top-left catches specular light (#40FFFFFF), bottom-right subtle fade (#10FFFFFF) -->
+    <LinearGradientBrush x:Key="SpatialSpecularBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#40FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#20FFFFFF" Offset="0.45"/>
+        <GradientStop Color="#10FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SpatialWindowBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#45FFFFFF" Offset="0.0"/>
+        <GradientStop Color="#20FFFFFF" Offset="0.5"/>
+        <GradientStop Color="#08FFFFFF" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Subtle Accent Borders & Glow Edges -->
+    <SolidColorBrush x:Key="SpatialSubtleBorderBrush" Color="#20FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassBorderSubtle" Color="#15FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialBorderActive" Color="#7038BDF8"/>
+    <SolidColorBrush x:Key="SpatialBorderCyan" Color="#6000E5FF"/>
+    <SolidColorBrush x:Key="SpatialAccentBlueBorder" Color="#7038BDF8"/>
+    <SolidColorBrush x:Key="SpatialAccentCrimsonBorder" Color="#60F87171"/>
+    <SolidColorBrush x:Key="SpatialAccentEmeraldBorder" Color="#6034D399"/>
+    <SolidColorBrush x:Key="SpatialAccentAmberBorder" Color="#60FBBF24"/>
+    <SolidColorBrush x:Key="SpatialAccentPurpleBorder" Color="#60A78BFA"/>
+
+    <!-- ================================================================= -->
+    <!-- REVISED BUTTON PALETTE: RESTRAINED TRANSLUCENT GLASS TINTS        -->
+    <!-- ================================================================= -->
+
+    <!-- Standard Actions (Resync DB, Theme, Fetch Web): Frosted glass pill -->
+    <SolidColorBrush x:Key="SpatialGlassButtonBg" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassButtonHover" Color="#2EFFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassButtonBorder" Color="#30FFFFFF"/>
+    <SolidColorBrush x:Key="SpatialGlassButtonBorderHover" Color="#6038BDF8"/>
+    <SolidColorBrush x:Key="SpatialGlassButtonFg" Color="#F1F5F9"/>
+
+    <!-- Submit & Setlist: Spatial Cyan glow -->
+    <SolidColorBrush x:Key="SpatialPrimaryBg" Color="#250284C7"/>
+    <SolidColorBrush x:Key="SpatialPrimaryBgHover" Color="#3D0284C7"/>
+    <SolidColorBrush x:Key="SpatialPrimaryBorder" Color="#6038BDF8"/>
+    <SolidColorBrush x:Key="SpatialPrimaryBorderHover" Color="#9038BDF8"/>
+    <SolidColorBrush x:Key="SpatialPrimaryFg" Color="#E0F2FE"/>
+
+    <!-- Green Screen & Save: Translucent Emerald -->
+    <SolidColorBrush x:Key="SpatialEmeraldBg" Color="#2210B981"/>
+    <SolidColorBrush x:Key="SpatialEmeraldBgHover" Color="#3810B981"/>
+    <SolidColorBrush x:Key="SpatialEmeraldBorder" Color="#5034D399"/>
+    <SolidColorBrush x:Key="SpatialEmeraldBorderHover" Color="#8034D399"/>
+    <SolidColorBrush x:Key="SpatialEmeraldFg" Color="#A7F3D0"/>
+
+    <!-- Close & Delete: Translucent Crimson -->
+    <SolidColorBrush x:Key="SpatialCrimsonBg" Color="#22EF4444"/>
+    <SolidColorBrush x:Key="SpatialCrimsonBgHover" Color="#38EF4444"/>
+    <SolidColorBrush x:Key="SpatialCrimsonBorder" Color="#50F87171"/>
+    <SolidColorBrush x:Key="SpatialCrimsonBorderHover" Color="#80F87171"/>
+    <SolidColorBrush x:Key="SpatialCrimsonFg" Color="#FECACA"/>
+
+    <!-- Amber & Purple fallback brushes for compatibility -->
+    <SolidColorBrush x:Key="SpatialAmberBg" Color="#22F59E0B"/>
+    <SolidColorBrush x:Key="SpatialAmberBgHover" Color="#38F59E0B"/>
+    <SolidColorBrush x:Key="SpatialAmberBorder" Color="#60FBBF24"/>
+    <SolidColorBrush x:Key="SpatialAmberBorderHover" Color="#90FBBF24"/>
+    <SolidColorBrush x:Key="SpatialAmberFg" Color="#FEF08A"/>
+
+    <SolidColorBrush x:Key="SpatialPurpleBg" Color="#257C3AED"/>
+    <SolidColorBrush x:Key="SpatialPurpleBgHover" Color="#3D7C3AED"/>
+    <SolidColorBrush x:Key="SpatialPurpleBorder" Color="#60A78BFA"/>
+    <SolidColorBrush x:Key="SpatialPurpleBorderHover" Color="#90A78BFA"/>
+    <SolidColorBrush x:Key="SpatialPurpleFg" Color="#E9D5FF"/>
+
+    <!-- Modern Typography Color Hierarchy -->
+    <SolidColorBrush x:Key="SpatialTextPrimary" Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="SpatialTextSecondary" Color="#CBD5E1"/>
+    <SolidColorBrush x:Key="SpatialTextMuted" Color="#A0ABC0"/>
+    <SolidColorBrush x:Key="SpatialTextCyan" Color="#38BDF8"/>
+    <SolidColorBrush x:Key="SpatialTextAmber" Color="#FBBF24"/>
+    <SolidColorBrush x:Key="SpatialTextEmerald" Color="#34D399"/>
+
+    <!-- Transparent Window Canvas (Enables native Windows 11 Desktop Acrylic backdrop) -->
+    <SolidColorBrush x:Key="SpatialWindowBackground" Color="Transparent"/>
+
+    <!-- Sidebar Translucent Background (High Density Neutral Dark Slate/Black, No Blue) -->
+    <LinearGradientBrush x:Key="SpatialSidebarBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FA1A1A1A" Offset="0.0"/>
+        <GradientStop Color="#F50D0D0D" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- ================================================================= -->
+    <!-- REUSABLE SPATIAL UI CONTROLS & STYLES                             -->
+    <!-- ================================================================= -->
+
+    <!-- Sleek Minimalist Spatial Scrollbar (Transparent track, slim rounded translucent thumb, zero arrows) -->
+    <Style x:Key="SpatialScrollBar" TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="7"/>
+        <Setter Property="MinWidth" Value="7"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="Transparent" SnapsToDevicePixels="True">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="ThumbBorder"
+                                                    Background="#40FFFFFF"
+                                                    CornerRadius="4"
+                                                    Margin="1,0"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="#65FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsDragging" Value="True">
+                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="#9038BDF8"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Orientation" Value="Horizontal">
+                            <Setter Property="Width" Value="Auto"/>
+                            <Setter Property="MinWidth" Value="0"/>
+                            <Setter Property="Height" Value="7"/>
+                            <Setter Property="MinHeight" Value="7"/>
+                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Standard Actions (Resync DB, Theme, Fetch Web): Frosted glass pill -->
+    <Style x:Key="SpatialPillButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialGlassButtonFg}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialGlassButtonBorder}"/>
+        <Setter Property="Background" Value="{StaticResource SpatialGlassButtonBg}"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="14"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- Smooth hover trigger: gently brighten background alpha & intensify rim border -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource SpatialGlassButtonHover}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource SpatialGlassButtonBorderHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Opacity" Value="0.80"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Opacity" Value="0.38"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Submit & Setlist: Spatial Cyan glow -->
+    <Style x:Key="SpatialPrimaryButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}">
+        <Setter Property="Background" Value="{StaticResource SpatialPrimaryBg}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialPrimaryBorder}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialPrimaryFg}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SpatialPrimaryBgHover}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SpatialPrimaryBorderHover}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Green Screen & Save: Translucent Emerald -->
+    <Style x:Key="SpatialEmeraldButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}">
+        <Setter Property="Background" Value="{StaticResource SpatialEmeraldBg}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialEmeraldBorder}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialEmeraldFg}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SpatialEmeraldBgHover}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SpatialEmeraldBorderHover}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Close & Delete: Translucent Crimson -->
+    <Style x:Key="SpatialCrimsonButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}">
+        <Setter Property="Background" Value="{StaticResource SpatialCrimsonBg}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialCrimsonBorder}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialCrimsonFg}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SpatialCrimsonBgHover}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SpatialCrimsonBorderHover}"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Floating Spatial Icon Dock Button Style -->
+    <Style x:Key="SpatialDockIconButton" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Height" Value="44"/>
+        <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <!-- Soft, subtle circular highlight behind icon (no harsh borders) -->
+                        <Border x:Name="hoverHighlight"
+                                Width="42" Height="42"
+                                CornerRadius="21"
+                                HorizontalAlignment="Left"
+                                Margin="3,0,0,0"
+                                Background="#14FFFFFF"
+                                BorderThickness="0"
+                                Visibility="Collapsed"/>
+                        <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="hoverHighlight" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Opacity" Value="0.75"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Compatibility Aliases -->
+    <Style x:Key="GlassActionButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}"/>
+    <Style x:Key="SpatialAmberButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}"/>
+    <Style x:Key="SpatialPurpleButton" TargetType="Button" BasedOn="{StaticResource SpatialPillButton}"/>
+    <Style x:Key="SpatialSidebarButton" TargetType="Button" BasedOn="{StaticResource SpatialDockIconButton}"/>
+
+    <!-- Modern visionOS CheckBox Style -->
+    <Style x:Key="SpatialCheckBox" TargetType="CheckBox">
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialTextPrimary}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="checkBorder"
+                                Width="18"
+                                Height="18"
+                                CornerRadius="5"
+                                Background="{StaticResource SpatialGlassInputBrush}"
+                                BorderBrush="{StaticResource SpatialSubtleBorderBrush}"
+                                BorderThickness="1.5"
+                                VerticalAlignment="Center"
+                                SnapsToDevicePixels="True">
+                            <Path x:Name="checkMark"
+                                  Data="M 3,9 L 7,13 L 15,4"
+                                  Stroke="#FFFFFF"
+                                  StrokeThickness="2"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Visibility="Collapsed"/>
+                        </Border>
+                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="checkBorder" Property="BorderBrush" Value="#6038BDF8"/>
+                            <Setter TargetName="checkBorder" Property="Background" Value="#2EFFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="checkBorder" Property="Background" Value="{StaticResource SpatialPrimaryBg}"/>
+                            <Setter TargetName="checkBorder" Property="BorderBrush" Value="{StaticResource SpatialPrimaryBorder}"/>
+                            <Setter TargetName="checkMark" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Modern Dark Glass Text Input -->
+    <Style x:Key="SpatialTextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="Background" Value="{StaticResource SpatialGlassInputBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialTextPrimary}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource SpatialTextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialSubtleBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="#50FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource SpatialBorderActive}"/>
+                            <Setter TargetName="border" Property="Background" Value="#22172234"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Modern Spatial ComboBox Style -->
+    <Style x:Key="SpatialComboBox" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Background" Value="{StaticResource SpatialGlassInputBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialSubtleBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="8,2"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="MaxDropDownHeight" Value="300"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="ToggleButton"
+                                      Focusable="False"
+                                      IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                      ClickMode="Press">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="border"
+                                            Background="{StaticResource SpatialGlassInputBrush}"
+                                            BorderBrush="{StaticResource SpatialSubtleBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            SnapsToDevicePixels="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="22"/>
+                                            </Grid.ColumnDefinitions>
+                                            <!-- Arrow Glyph -->
+                                            <Path x:Name="Arrow"
+                                                  Grid.Column="1"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Width="8" Height="5"
+                                                  Stretch="Fill"
+                                                  Data="M 0 0 L 4 4 L 8 0 Z"
+                                                  Fill="{StaticResource SpatialTextSecondary}"/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="BorderBrush" Value="#50FFFFFF"/>
+                                            <Setter TargetName="border" Property="Background" Value="#221E293B"/>
+                                            <Setter TargetName="Arrow" Property="Fill" Value="#38BDF8"/>
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource SpatialBorderActive}"/>
+                                            <Setter TargetName="Arrow" Property="Fill" Value="#38BDF8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ContentSite"
+                                          IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                          Margin="8,0,24,0"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"/>
+                        <TextBox x:Name="PART_EditableTextBox"
+                                 Style="{StaticResource SpatialTextBox}"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 Margin="2"
+                                 Focusable="True"
+                                 Background="Transparent"
+                                 Foreground="#FFFFFF"
+                                 Visibility="Hidden"
+                                 IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                        <Popup x:Name="Popup"
+                               Placement="Bottom"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               PopupAnimation="Slide">
+                            <Grid x:Name="DropDown"
+                                  SnapsToDevicePixels="True"
+                                  MinWidth="220"
+                                  MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <Border x:Name="DropDownBorder"
+                                        Background="#FF0F172A"
+                                        BorderThickness="1"
+                                        BorderBrush="#6038BDF8"
+                                        CornerRadius="8"
+                                        Margin="0,4,0,8"
+                                        Padding="3">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="Black" Direction="270" ShadowDepth="6" BlurRadius="20" Opacity="0.75"/>
+                                    </Border.Effect>
+                                    <ScrollViewer Margin="1" SnapsToDevicePixels="True" CanContentScroll="True" MaxHeight="290">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEditable" Value="True">
+                            <Setter Property="IsTabStop" Value="False"/>
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="ContentSite" Property="Visibility" Value="Hidden"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ComboBoxItem Spatial Glass Style -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="itemBorder"
+                            Background="Transparent"
+                            BorderThickness="1"
+                            BorderBrush="Transparent"
+                            CornerRadius="6"
+                            Margin="0,1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter TextElement.Foreground="#FFFFFF"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="itemBorder" Property="Background" Value="#2A38BDF8"/>
+                            <Setter TargetName="itemBorder" Property="BorderBrush" Value="#4038BDF8"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="itemBorder" Property="Background" Value="#350284C7"/>
+                            <Setter TargetName="itemBorder" Property="BorderBrush" Value="#8038BDF8"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sleek Spatial Slider Style (cyan accent fill and smooth round thumb) -->
+    <Style x:Key="SpatialSlider" TargetType="Slider">
+        <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialAccentBlueGlow}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid VerticalAlignment="Center">
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Background="{StaticResource SpatialAccentBlueGlow}" Height="4" CornerRadius="2"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Border Background="#30FFFFFF" Height="4" CornerRadius="2"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Grid Width="16" Height="16">
+                                                <Ellipse Fill="#0284C7" Stroke="#6038BDF8" StrokeThickness="2"/>
+                                                <Ellipse Fill="#FFFFFF" Width="6" Height="6"/>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Spatial DataGrid Styling (VisionOS Glass Table) -->
+    <Style x:Key="SpatialDataGrid" TargetType="DataGrid">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{StaticResource SpatialTextPrimary}"/>
+        <Setter Property="RowBackground" Value="Transparent"/>
+        <Setter Property="AlternatingRowBackground" Value="#0AFFFFFF"/>
+        <Setter Property="GridLinesVisibility" Value="None"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserResizeRows" Value="False"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="EnableRowVirtualization" Value="True"/>
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalOnly"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+        <Setter Property="FontFamily" Value="{StaticResource SpatialDefaultFontFamily}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="RowHeight" Value="36"/>
+        <Setter Property="ColumnHeaderStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#250F172A"/>
+                    <Setter Property="Foreground" Value="{StaticResource SpatialTextSecondary}"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Height" Value="34"/>
+                    <Setter Property="Padding" Value="12,0"/>
+                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                    <Setter Property="BorderBrush" Value="#20FFFFFF"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="SeparatorVisibility" Value="Collapsed"/>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="RowStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                    <Setter Property="BorderBrush" Value="#0DFFFFFF"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#18FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#250284C7"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="CellStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="12,0"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="DataGridCell">
+                                <Border Background="Transparent" SnapsToDevicePixels="True">
+                                    <ContentPresenter VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Frosted Glass Card Container Template -->
+    <Style x:Key="SpatialGlassCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource SpatialGlassCardBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SpatialSpecularBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+
+    <!-- Global Smooth Trackpad Pixel Scrolling & Panning for ListBox, ListView, and ScrollViewer -->
+    <Style TargetType="{x:Type ListBox}">
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalOnly"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+    </Style>
+
+    <Style TargetType="{x:Type ListView}">
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+        <Setter Property="ScrollViewer.PanningMode" Value="VerticalOnly"/>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+    </Style>
+
+    <Style TargetType="{x:Type ScrollViewer}">
+        <Setter Property="PanningMode" Value="VerticalOnly"/>
+    </Style>
+
+</ResourceDictionary>

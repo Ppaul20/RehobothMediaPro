@@ -46,6 +46,8 @@ namespace RehobothMediaPro.Helpers
                     songTemplate = songTemplate.Replace("{{Lyrics}}", content.Lyrics ?? "");
                     songTemplate = songTemplate.Replace("{{Header}}", content.Header ?? "");
                     songTemplate = songTemplate.Replace("{{FontSize}}", content.FontSize ?? "35px");
+                    string tanglishFont = LiveStreamState.TanglishFont ?? "YouTube Sans Medium";
+                    songTemplate = songTemplate.Replace("{{TanglishFont}}", tanglishFont);
                     CreateFile("SongLive", songTemplate, "html");
                 }
             }
@@ -54,6 +56,7 @@ namespace RehobothMediaPro.Helpers
         {
             string baseDir = GetAppFolder();
             string finalLyrics = content.Lyrics ?? "";
+            string tanglishFont = LiveStreamState.TanglishFont ?? "YouTube Sans Medium";
 
             // Failsafe: if the size is missing, default it to a large 80px!
             string fontSize = string.IsNullOrWhiteSpace(content.FontSize) ? "80px" : content.FontSize;
@@ -77,6 +80,10 @@ namespace RehobothMediaPro.Helpers
             font-size: {fontSize}; /* Uses raw input */
             text-shadow: 3px 5px 15px rgba(0,0,0,0.8); 
         }}
+        .tanglish-text, .tanglish, span.tanglish, span.tanglish-text {{
+            font-family: '{tanglishFont}', 'YouTube Sans Medium', 'Roboto', 'Helvetica', sans-serif !important;
+            font-weight: 500 !important;
+        }}
     </style></head><body>
     
     <div id='lyricsWrapper'>
@@ -85,7 +92,7 @@ namespace RehobothMediaPro.Helpers
     
     <script>
         // FIX: The Javascript now accepts the new font size and physically applies it to the text!
-        function updateLyrics(newText, animEnabled, speedMs, newFontSize) {{
+        function updateLyrics(newText, animEnabled, speedMs, newFontSize, newTanglishFont) {{
             let wrapper = document.getElementById('lyricsWrapper');
             let textNode = document.getElementById('lyricsText');
 
@@ -94,12 +101,22 @@ namespace RehobothMediaPro.Helpers
             setTimeout(() => {{
                 textNode.innerHTML = newText;
                 textNode.style.fontSize = newFontSize; // Applies the new size instantly!
-                
+                const activeFont = newTanglishFont || '{tanglishFont}';
+                textNode.querySelectorAll('.tanglish-text, .tanglish, span.tanglish, span.tanglish-text').forEach(function(el) {{
+                    el.style.setProperty('font-family', `'${{activeFont}}', 'YouTube Sans Medium', 'Roboto', 'Helvetica', sans-serif`, 'important');
+                    el.style.setProperty('font-weight', '500', 'important');
+                }});
+                if (typeof window.__applyRehobothLanguageFilter === 'function') {{
+                    window.__applyRehobothLanguageFilter();
+                }}
                 if (animEnabled) {{ wrapper.style.opacity = '1'; wrapper.style.transform = 'scale(1)'; }}
             }}, (animEnabled ? speedMs : 10)); 
         }}
 
         window.onload = () => {{
+            if (typeof window.__applyRehobothLanguageFilter === 'function') {{
+                window.__applyRehobothLanguageFilter();
+            }}
             setTimeout(() => {{ 
                 let w = document.getElementById('lyricsWrapper');
                 w.style.opacity = '1'; w.style.transform = 'scale(1)';
@@ -335,6 +352,8 @@ namespace RehobothMediaPro.Helpers
             string safeVFont = vFont == "BalooThambi" ? "'BalooThambi', 'Segoe UI', sans-serif" : $"'{vFont}', sans-serif";
             string safeRFont = rFont == "BalooThambi" ? "'BalooThambi', 'Arial', sans-serif" : $"'{rFont}', sans-serif";
 
+            string sizeOffsetStr = sizeOffset.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
             string bibleTemplate = $@"<!DOCTYPE html><html><head><meta charset='utf-8' /><style>
         @font-face {{ font-family: 'BalooThambi'; src: url('BalooThambi.ttf') format('truetype'); }}
         
@@ -363,7 +382,10 @@ namespace RehobothMediaPro.Helpers
     
     <script>
         function applyScaling(offset) {{
-            let bbox = document.getElementById('bbox'); let blocks = document.querySelectorAll('.verse-block');
+            window.__lastBibleSizeOffset = offset;
+            let bbox = document.getElementById('bbox');
+            let blocks = Array.from(document.querySelectorAll('.verse-block')).filter(b => b.style.display !== 'none' && getComputedStyle(b).display !== 'none');
+            if (blocks.length === 0) return;
             let currentSize = 7.5; 
             blocks.forEach(b => b.style.fontSize = currentSize + 'vh');
             let loops = 0;
@@ -373,6 +395,7 @@ namespace RehobothMediaPro.Helpers
         }}
 
         function updateVerse(newRef, newHtml, offset, animEnabled, speedMs) {{
+            window.__lastBibleSizeOffset = offset;
             let wrapper = document.getElementById('fadeWrapper');
             let ref = document.getElementById('refText');
             let bbox = document.getElementById('bbox');
@@ -382,13 +405,23 @@ namespace RehobothMediaPro.Helpers
             setTimeout(() => {{
                 ref.innerHTML = newRef;
                 bbox.innerHTML = newHtml;
+                if (typeof window.__applyRehobothLanguageFilter === 'function') {{
+                    window.__applyRehobothLanguageFilter();
+                }}
                 applyScaling(offset);
                 if (animEnabled) wrapper.style.opacity = '1'; // Fade back in!
             }}, (animEnabled ? speedMs : 10)); 
         }}
 
         // Instantly scales and fades in on the very first load
-        window.onload = () => {{ applyScaling({sizeOffset}); setTimeout(() => {{ document.getElementById('fadeWrapper').style.opacity = '1'; }}, 50); }}; 
+        window.onload = () => {{
+            window.__lastBibleSizeOffset = {sizeOffsetStr};
+            if (typeof window.__applyRehobothLanguageFilter === 'function') {{
+                window.__applyRehobothLanguageFilter();
+            }}
+            applyScaling({sizeOffsetStr});
+            setTimeout(() => {{ document.getElementById('fadeWrapper').style.opacity = '1'; }}, 50);
+        }}; 
     </script>
 </body></html>";
 

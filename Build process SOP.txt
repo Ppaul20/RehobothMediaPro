@@ -1,22 +1,22 @@
-Upgrade the App Version to 1.4.5
+Upgrade the App Version to X.X.X
 Let's tell Windows this is a brand-new release!
 In the Solution Explorer (on the right), right-click your main RehobothMediaPro project (the C# one, not the Setup project) and click Properties.
 
 On the left menu, click Package.
-Change Assembly version and File version to 1.4.5.0.
+Change Assembly version and File version to X.X.X.X
 Close the Properties tab.
 
 Step 4: Update the Setup Installer Version
 Click once on your Rehoboth Media setup project to highlight it.
 Look at the Properties window in the bottom right corner of your screen.
-Change the Version property to 1.4.5 and press Enter.
+Change the Version property to X.X.X and press Enter.
 When the popup asks "Would you like to change the ProductCode?", CLICK YES.
 
 Ensure RemovePreviousVersions is set to True.
 
 Step 5: Update the Splash Screen Text
 Open SplashScreen.xaml.
-Scroll to the bottom and change <TextBlock Grid.Column="1" Text="v1.4.0"... to v1.4.5.
+Scroll to the bottom and change <TextBlock Grid.Column="1" Text="vX.X.X"... to vX.X.X.
 
 Step 6: The Final Build & Export!
 Look at the dropdown menu at the very top of Visual Studio. Make sure it is set to Release (NOT Debug!).

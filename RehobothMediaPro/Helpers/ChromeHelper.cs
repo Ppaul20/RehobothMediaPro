@@ -1,132 +1,287 @@
 ﻿using System;
 using System.IO;
-using RehobothMediaPro.Helpers;
+using System.Windows;
 
 namespace RehobothMediaPro.Helpers
 {
     public class ChromeHelper
     {
-        private static LiveDisplay liveDisplayForm = null;
-        private static LiveDisplay presentationDisplayForm = null; // SECOND SCREEN!
+        private static Window _slot1Window = null;
+        private static Window _slot2Window = null;
+
+        public void AttachSlots(Window slot1, Window slot2)
+        {
+            _slot1Window = slot1;
+            _slot2Window = slot2;
+        }
+
+        public bool IsSlotOpen(int slot)
+        {
+            Window w = slot == 1 ? _slot1Window : _slot2Window;
+            return w is ILiveDisplayWindow live && !live.IsDisposed;
+        }
+
         public bool IsPresentationOpen()
         {
-            return presentationDisplayForm != null && !presentationDisplayForm.IsDisposed;
+            return (_slot1Window is PresentationWindow p1 && !p1.IsDisposed) ||
+                   (_slot2Window is PresentationWindow p2 && !p2.IsDisposed);
         }
 
-        // FIX: Forceful navigation. NEVER ignores your command!
-        // FIX: The Zero-Click Live Monitor! Automatically opens the Green Screen if it's closed!
-        public void NavigateLiveDisplay(string htmlFileName)
+        private static string BuildTemplateUri(string htmlFileName)
         {
             string baseDir = FileHelper.GetAppFolder();
-            string fileUri = new Uri(System.IO.Path.Combine(baseDir, $@"WebTemplate\{htmlFileName}.html")).AbsoluteUri;
+            return new Uri(Path.Combine(baseDir, $@"WebTemplate\{htmlFileName}.html")).AbsoluteUri;
+        }
 
-            if (liveDisplayForm == null || liveDisplayForm.IsDisposed)
+        private static void RunOnUiThread(Action action)
+        {
+            if (Application.Current != null && !Application.Current.Dispatcher.CheckAccess())
             {
-                liveDisplayForm = new LiveDisplay(fileUri, 1);
-                liveDisplayForm.Show();
+                Application.Current.Dispatcher.Invoke(action);
             }
-            else if (liveDisplayForm.webView != null && liveDisplayForm.webView.CoreWebView2 != null)
+            else
             {
-                liveDisplayForm.webView.CoreWebView2.Navigate(fileUri);
+                action();
             }
         }
 
-        // FIX: Automatically opens the Presentation Screen if it's closed!
-        public void NavigatePresentationDisplay(string htmlFileName)
+        private static void OpenOrNavigateSlot(ref Window slotWindow, bool asPresentation, int slotIndex, string fileUri, bool isDualActive, bool forceReload)
         {
-            string baseDir = FileHelper.GetAppFolder();
-            string fileUri = new Uri(System.IO.Path.Combine(baseDir, $@"WebTemplate\{htmlFileName}.html")).AbsoluteUri;
+            bool wrongType = slotWindow != null &&
+                             ((asPresentation && !(slotWindow is PresentationWindow)) ||
+                              (!asPresentation && !(slotWindow is GreenScreenWindow)));
 
-            if (presentationDisplayForm == null || presentationDisplayForm.IsDisposed)
-            {
-                presentationDisplayForm = new LiveDisplay(fileUri, 2);
-                presentationDisplayForm.Show();
-            }
-            else if (presentationDisplayForm.webView != null && presentationDisplayForm.webView.CoreWebView2 != null)
-            {
-                presentationDisplayForm.webView.CoreWebView2.Navigate(fileUri);
-            }
-        }
-        public void OpenChrome(bool useDualDisplay)
-        {
-            string baseDir = FileHelper.GetAppFolder();
-            string greenScreenUri = new Uri(Path.Combine(baseDir, @"WebTemplate\SongLive.html")).AbsoluteUri;
-            string presentationUri = new Uri(Path.Combine(baseDir, @"WebTemplate\SongPresentation.html")).AbsoluteUri;
+            bool needsNew = slotWindow == null || (slotWindow is ILiveDisplayWindow l && l.IsDisposed) || wrongType;
 
-            // Always open Screen 1 (Green Screen)
-            if (liveDisplayForm == null || liveDisplayForm.IsDisposed)
+            if (wrongType && slotWindow != null)
             {
-                liveDisplayForm = new LiveDisplay(greenScreenUri, 1);
-                liveDisplayForm.Show();
+                try { slotWindow.Close(); } catch { }
+                slotWindow = null;
             }
 
-            // Only open Screen 2 if the user explicitly checked the box!
-            if (useDualDisplay)
+            if (needsNew)
             {
-                if (presentationDisplayForm == null || presentationDisplayForm.IsDisposed)
+                Window newWin = asPresentation
+                    ? (Window)new PresentationWindow(fileUri, slotIndex, isDualActive)
+                    : (Window)new GreenScreenWindow(fileUri, slotIndex, isDualActive);
+
+                newWin.WindowStartupLocation = WindowStartupLocation.Manual;
+                newWin.WindowState = WindowState.Normal;
+                if (newWin is ILiveDisplayWindow live)
                 {
-                    presentationDisplayForm = new LiveDisplay(presentationUri, 2);
-                    presentationDisplayForm.Show();
+                    live.DisplaySlot = slotIndex;
+                    live.IsDualMonitorActive = isDualActive;
+                    live.SetupMonitor(slotIndex);
+                }
+                newWin.Show();
+                newWin.WindowState = WindowState.Maximized;
+                if (newWin is GreenScreenWindow gsNew)
+                {
+                    gsNew.ApplyBackgroundMode(LiveStreamState.GreenScreenBgMode, LiveStreamState.GreenScreenVideoPath);
+                }
+                slotWindow = newWin;
+            }
+            else if (slotWindow is ILiveDisplayWindow existing)
+            {
+                existing.IsDualMonitorActive = isDualActive;
+                if (!slotWindow.IsVisible) slotWindow.Show();
+                if (slotWindow.WindowState == WindowState.Minimized)
+                {
+                    slotWindow.WindowState = WindowState.Maximized;
+                    existing.SetupMonitor(slotIndex);
+                }
+                existing.NavigateToUri(fileUri, forceReload);
+                if (slotWindow is GreenScreenWindow gsExisting)
+                {
+                    gsExisting.ApplyBackgroundMode(LiveStreamState.GreenScreenBgMode, LiveStreamState.GreenScreenVideoPath);
                 }
             }
         }
 
+        public void NavigateLiveDisplay(string htmlFileName)
+        {
+            string fileUri = BuildTemplateUri(htmlFileName);
+            RunOnUiThread(() =>
+            {
+                OpenOrNavigateSlot(ref _slot1Window, asPresentation: false, slotIndex: 1, fileUri: fileUri, isDualActive: IsSlotOpen(2), forceReload: true);
+            });
+        }
+
+        public void NavigatePresentationDisplay(string htmlFileName, bool forceReload = false)
+        {
+            string fileUri = BuildTemplateUri(htmlFileName);
+            RunOnUiThread(() =>
+            {
+                OpenOrNavigateSlot(ref _slot2Window, asPresentation: true, slotIndex: 2, fileUri: fileUri, isDualActive: true, forceReload: forceReload);
+            });
+        }
+
+        public void ClosePresentationDisplay()
+        {
+            RunOnUiThread(() =>
+            {
+                if (_slot2Window != null)
+                {
+                    try { _slot2Window.Close(); } catch { }
+                    _slot2Window = null;
+                }
+            });
+        }
+
+        public void OpenChrome(bool useDualDisplay)
+        {
+            string greenUri = BuildTemplateUri("SongLive");
+            string presUri = BuildTemplateUri("SongPresentation");
+
+            RunOnUiThread(() =>
+            {
+                OpenOrNavigateSlot(ref _slot1Window, asPresentation: false, slotIndex: 1, fileUri: greenUri, isDualActive: useDualDisplay, forceReload: false);
+                if (useDualDisplay)
+                {
+                    OpenOrNavigateSlot(ref _slot2Window, asPresentation: true, slotIndex: 2, fileUri: presUri, isDualActive: true, forceReload: false);
+                }
+            });
+        }
+
         public void CloseChrome()
         {
-            if (liveDisplayForm != null && !liveDisplayForm.IsDisposed) liveDisplayForm.Close();
-            if (presentationDisplayForm != null && !presentationDisplayForm.IsDisposed) presentationDisplayForm.Close();
+            RunOnUiThread(() =>
+            {
+                if (_slot1Window != null)
+                {
+                    try { _slot1Window.Close(); } catch { }
+                    _slot1Window = null;
+                }
+                if (_slot2Window != null)
+                {
+                    try { _slot2Window.Close(); } catch { }
+                    _slot2Window = null;
+                }
+            });
         }
 
         public void RefreshChrome()
         {
-            if (liveDisplayForm == null || liveDisplayForm.IsDisposed) NavigateLiveDisplay("SongLive");
-            else liveDisplayForm.RefreshBrowser();
+            RunOnUiThread(() =>
+            {
+                if (_slot1Window is ILiveDisplayWindow s1 && !s1.IsDisposed)
+                {
+                    s1.RefreshBrowser();
+                }
+                else
+                {
+                    NavigateLiveDisplay("SongLive");
+                }
 
-            if (presentationDisplayForm != null && !presentationDisplayForm.IsDisposed) presentationDisplayForm.RefreshBrowser();
+                if (_slot2Window is ILiveDisplayWindow s2 && !s2.IsDisposed)
+                {
+                    s2.RefreshBrowser();
+                }
+            });
         }
 
-        // We leave these empty so the app doesn't crash, but we don't need them anymore!
         public void LeftMouseClick(int xpos, int ypos) { }
         public void SetCursorPosition(int xpos, int ypos) { }
 
-        // Magically play/pause the video on the Live Display using Javascript!
         public void ToggleVideoPlayback(bool play)
         {
-            if (liveDisplayForm != null && !liveDisplayForm.IsDisposed && liveDisplayForm.webView != null && liveDisplayForm.webView.CoreWebView2 != null)
-            {
-                // If true, play. If false, pause.
-                string script = play ? "var v = document.querySelector('video'); if(v) v.play();" : "var v = document.querySelector('video'); if(v) v.pause();";
-                liveDisplayForm.webView.CoreWebView2.ExecuteScriptAsync(script);
-            }
+            string script = play ? "var v = document.querySelector('video'); if(v) v.play();" : "var v = document.querySelector('video'); if(v) v.pause();";
+            ExecuteJavascriptIfOpen(script);
         }
-        // Instantly seeks the video to a specific percentage (0 to 100)
+
         public void SeekVideo(double percentage)
         {
-            if (liveDisplayForm != null && !liveDisplayForm.IsDisposed && liveDisplayForm.webView != null && liveDisplayForm.webView.CoreWebView2 != null)
-            {
-                // Math: (Percentage / 100) * Total Video Duration
-                string script = $"var v = document.querySelector('video'); if(v) v.currentTime = (v.duration * ({percentage} / 100));";
-                liveDisplayForm.webView.CoreWebView2.ExecuteScriptAsync(script);
-            }
+            string percentStr = percentage.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string script = $"var v = document.querySelector('video'); if(v) v.currentTime = (v.duration * ({percentStr} / 100));";
+            ExecuteJavascriptIfOpen(script);
         }
 
-        // FIX: Broadcasts Javascript to BOTH screens so neither gets stuck!
+        // Broadcasts JavaScript to BOTH active display slots!
         public void ExecuteJavascriptOnLive(string script)
         {
-            if (liveDisplayForm == null || liveDisplayForm.IsDisposed) NavigateLiveDisplay("SongLive");
-
-            if (liveDisplayForm != null && liveDisplayForm.webView != null && liveDisplayForm.webView.CoreWebView2 != null)
+            RunOnUiThread(() =>
             {
-                liveDisplayForm.webView.CoreWebView2.ExecuteScriptAsync(script);
-            }
-
-            if (presentationDisplayForm != null && !presentationDisplayForm.IsDisposed && presentationDisplayForm.webView != null && presentationDisplayForm.webView.CoreWebView2 != null)
-            {
-                presentationDisplayForm.webView.CoreWebView2.ExecuteScriptAsync(script);
-            }
+                if (!IsSlotOpen(1))
+                {
+                    NavigateLiveDisplay("SongLive");
+                }
+                ExecuteJavascriptIfOpen(script);
+            });
         }
-        // Instantly forces the browser to load a specific local HTML file!
 
+        // Targets all currently open GreenScreenWindow slots
+        public void ExecuteJavascriptOnGreenScreen(string script)
+        {
+            RunOnUiThread(() =>
+            {
+                if (!IsSlotOpen(1) && !IsSlotOpen(2))
+                {
+                    NavigateLiveDisplay("SongLive");
+                }
+
+                bool anyExecuted = false;
+                if (_slot1Window is GreenScreenWindow g1 && !g1.IsDisposed)
+                {
+                    g1.ExecuteScript(script);
+                    anyExecuted = true;
+                }
+                if (_slot2Window is GreenScreenWindow g2 && !g2.IsDisposed)
+                {
+                    g2.ExecuteScript(script);
+                    anyExecuted = true;
+                }
+
+                // Fallback for single-monitor Presentation Mode compatibility
+                if (!anyExecuted && _slot1Window is ILiveDisplayWindow s1 && !s1.IsDisposed)
+                {
+                    s1.ExecuteScript(script);
+                }
+            });
+        }
+
+        // Targets all currently open PresentationWindow slots
+        public void ExecuteJavascriptOnPresentation(string script)
+        {
+            RunOnUiThread(() =>
+            {
+                bool anyPresentation = false;
+                if (_slot1Window is PresentationWindow p1 && !p1.IsDisposed)
+                {
+                    p1.ExecuteScript(script);
+                    anyPresentation = true;
+                }
+                if (_slot2Window is PresentationWindow p2 && !p2.IsDisposed)
+                {
+                    p2.ExecuteScript(script);
+                    anyPresentation = true;
+                }
+
+                if (!anyPresentation)
+                {
+                    NavigatePresentationDisplay("SongPresentation");
+                    if (_slot2Window is PresentationWindow pNew && !pNew.IsDisposed)
+                    {
+                        pNew.ExecuteScript(script);
+                    }
+                }
+            });
+        }
+
+        // Executes JavaScript on running live displays only if they are currently open
+        public void ExecuteJavascriptIfOpen(string script)
+        {
+            RunOnUiThread(() =>
+            {
+                if (_slot1Window is ILiveDisplayWindow s1 && !s1.IsDisposed)
+                {
+                    s1.ExecuteScript(script);
+                }
+
+                if (_slot2Window is ILiveDisplayWindow s2 && !s2.IsDisposed)
+                {
+                    s2.ExecuteScript(script);
+                }
+            });
+        }
     }
-
 }

@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using System.Windows;
+using RehobothMediaPro.Helpers;
 
 namespace RehobothMediaPro
 {
@@ -19,6 +20,7 @@ namespace RehobothMediaPro
             await SimulateProgress(0, 30, 800);
 
             TxtStatus.Text = "Loading Local Databases...";
+            await Task.Run(() => DatabaseHelper.Initialize());
             await SimulateProgress(30, 60, 600);
 
             TxtStatus.Text = "Initializing UI...";
